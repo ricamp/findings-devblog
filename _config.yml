@@ -13,6 +13,10 @@ baseurl: "/findings-devblog"
 
 permalink: /:year/:month/:day/:title/
 
+# Contador de visitas (GoatCounter, sem cookies). O valor e' o codigo da conta
+# (o "xxx" de xxx.goatcounter.com). Sem esta chave o site nao carrega contador.
+goatcounter: ricamp
+
 markdown: kramdown
 kramdown:
   input: GFM

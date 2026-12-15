@@ -133,5 +133,10 @@
      leitura). Usa so o que o motor expoe; nao edita assets/marca/. -->
 <script type="module" src="{{ '/assets/js/editorial.mjs' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
+{% comment %} Contador de visitas (GoatCounter, sem cookies). So entra quando
+     `goatcounter:` existe no _config.yml; sem o codigo, nada e' carregado. {% endcomment %}
+{% if site.goatcounter %}
+<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{% endif %}
 </body>
 </html>
