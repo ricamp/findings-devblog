@@ -1,6 +1,6 @@
 ---
 layout: "post"
-title: "Greulich, inside the readers' disagreement"
+title: "Greulich, inside the readers’ disagreement"
 date: "2026-12-14"
 numero: "0008"
 resumo: "Greulich, the bone-age model, has its first trained version, and it was trained on clinical images rather than public ones. On a sealed test of 555 hand radiographs, opened once, its estimate was 6.14 months away from the radiologist's report on average (95% CI 5.74–6.56).…"
