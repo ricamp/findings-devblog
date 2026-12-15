@@ -46,3 +46,10 @@ Findings é um projeto de pesquisa e portfólio. **Não é dispositivo médico**
 tem aprovação da ANVISA, da FDA ou de qualquer órgão regulador, e nada que ele
 produz deve ser usado para decidir sobre um paciente. Todos os dados usados vêm
 de datasets públicos de pesquisa.
+
+## Direitos
+
+Copyright © 2026 ricamp. Todos os direitos reservados. Textos, imagens, o nome Findings, o
+logotipo e a identidade visual são do autor; o uso sem autorização escrita não é permitido. Termos
+em [`LICENSE`](LICENSE); as fontes e demais componentes de terceiros seguem as próprias licenças,
+listadas em [`AVISOS_DE_TERCEIROS.md`](AVISOS_DE_TERCEIROS.md).
