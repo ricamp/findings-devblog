@@ -95,6 +95,12 @@ does. So the flow was inverted. The model reads first, and the radiologist revie
 Nothing is overwritten. An undone review stays in the database next to the record that
 cancels it, so the history of what a person decided, and changed, is still there.
 
+<figure class="ilustracao">
+  <img src="/findings-devblog/assets/posts/0009-colagem.jpg" width="1672" height="941"
+       loading="lazy" decoding="async" alt="A finger presses Enter and a folded strip of green paper unfurls into a report.">
+  <figcaption><span aria-hidden="true">/</span> Enter accepts the estimate. The report sentence uses the age the reader reviewed.</figcaption>
+</figure>
+
 ### Showing what moved the number
 
 Entry 0008 ended with a promise: a visual explanation, so a radiologist can disagree with a

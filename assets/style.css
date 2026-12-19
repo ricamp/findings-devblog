@@ -154,12 +154,15 @@ a:hover{ text-decoration-thickness: 2px; }
   font-family: var(--mono);
   font-size: 15px;
   font-weight: 500;
-  letter-spacing: .02em;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
   color: var(--tinta);
   text-decoration: none;
 }
+.marca-raiz,
+.marca[data-fx-scramble-ativo] > span:nth-child(-n+8){ font-weight: 620; }
 .marca-barra,
-.marca[data-fx-scramble-ativo] > span:nth-child(9){ color: var(--achado); }
+.marca[data-fx-scramble-ativo] > span:nth-child(9){ color: var(--achado); font-weight: 650; }
 .marca-lugar,
 .marca[data-fx-scramble-ativo] > span:nth-child(n+10){ color: var(--tinta-2); }
 .topo-tag{
@@ -339,7 +342,7 @@ a:hover{ text-decoration-thickness: 2px; }
   padding-top: 14px;
   border-top: 1px solid var(--linha);
 }
-.cabeca-meta b{ color: var(--tinta-3); font-weight: 400; }
+.cabeca-meta b{ color: var(--tinta-2); font-weight: 400; }
 
 .prosa h2{
   font-size: 24px;
@@ -416,6 +419,15 @@ a:hover{ text-decoration-thickness: 2px; }
 }
 
 .prosa img{ max-width: 100%; height: auto; border-radius: var(--raio); }
+.prosa .ilustracao{ margin: 2em 0 2.5em; }
+.prosa .ilustracao img{ display: block; width: 100%; margin: 0; }
+.prosa .ilustracao figcaption{
+  margin-top: 12px;
+  color: var(--tinta-2);
+  font: 500 12px/1.5 var(--mono);
+  text-align: left;
+}
+.prosa .ilustracao figcaption span{ color: var(--achado); font-weight: 650; }
 
 .prosa hr{
   border: 0;
@@ -1056,7 +1068,7 @@ a:hover{ text-decoration-thickness: 2px; }
   font-family: var(--mono);
   font-size: 11px;
   line-height: 1;
-  color: var(--tinta-3);
+  color: var(--tinta-2);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }

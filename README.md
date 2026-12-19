@@ -35,6 +35,12 @@ tomada olhando o diff.
 | `assets/style.css` | Identidade visual v1.3 — serifa = voz humana, mono = voz da máquina |
 | `_posts/` | **Gerado.** Não editar |
 
+## Ilustrações editoriais
+
+A capa ASCII e a arte dentro do artigo têm funções diferentes. O guia local do kit em `findings-marca/ilustracao/index.html`
+orienta a segunda. O publicador copia os arquivos de `devblog/assets/` para
+`assets/posts/`. A classe `ilustracao` controla a largura e a legenda no texto.
+
 ## Tema
 
 Claro por padrão, escuro seguindo `prefers-color-scheme`, alternável pelo botão

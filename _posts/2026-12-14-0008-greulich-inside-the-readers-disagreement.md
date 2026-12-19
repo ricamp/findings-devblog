@@ -22,7 +22,11 @@ report can show. It is frozen as **Greulich v0** for internal shadow use. It doe
 reports and is not a medical device. The number comes from one clinic and one period, and
 I don't yet know how well it travels beyond them.
 
-<pre data-marca-efeito="reacao-difusao" data-marca-predefinicao="trabecular" data-marca-linhas="16"></pre>
+<figure class="ilustracao">
+  <img src="/findings-devblog/assets/posts/0008-cianotipia.jpg" width="1672" height="941"
+       loading="lazy" decoding="async" alt="Two overlapping blue handprints line up at the wrist and diverge at the fingertips.">
+  <figcaption><span aria-hidden="true">/</span> Two readings of the same hand. Conceptual illustration.</figcaption>
+</figure>
 
 ## What changed
 
