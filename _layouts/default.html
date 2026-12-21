@@ -75,10 +75,11 @@
       Not a medical device. Not cleared by any regulator.<br>
       © 2026 ricamp. All rights reserved.
     </p>
-    <p>
+    <div class="rodape-links">
       <a href="{{ '/models/' | relative_url }}">Models</a> ·
-      <a href="{{ '/feed.xml' | relative_url }}">Atom feed</a>
-    </p>
+      <a href="{{ '/feed.xml' | relative_url }}">Atom feed</a> ·
+      <a href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+    </div>
   </div>
 </footer>
 
