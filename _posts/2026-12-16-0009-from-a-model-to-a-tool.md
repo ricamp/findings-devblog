@@ -69,11 +69,11 @@ Valenta (CC0, The Metropolitan Museum of Art).*
 
 ## What changed
 
-![The sign-in screen: a quiet card over a moving trabecular bone pattern drawn in text characters.](/findings-devblog/assets/posts/0009-sign-in.png)
+![The sign-in screen: a quiet card over a moving trabecular bone pattern drawn in text characters.](/assets/posts/0009-sign-in.png)
 
 ### One screen, one decision
 
-![The reading screen with a hand radiograph from 1896: the queue on the left, the image in the middle with two outlined regions, and on the right the estimate, 3 years 0 months, above the Accept, Correct and Not assessable buttons.](/findings-devblog/assets/posts/0009-reading-screen.png)
+![The reading screen with a hand radiograph from 1896: the queue on the left, the image in the middle with two outlined regions, and on the right the estimate, 3 years 0 months, above the Accept, Correct and Not assessable buttons.](/assets/posts/0009-reading-screen.png)
 
 *The interface is in Portuguese. The radiograph is public domain: the hand of a
 four-year-old child, published by Eder and Valenta in 1896, a year after X-rays were
@@ -90,13 +90,13 @@ does. So the flow was inverted. The model reads first, and the radiologist revie
   sentence or undo the review.
 - The sentence is built from the reviewed age, never from the raw suggestion.
 
-![The same exam with the correction form open: a field for years, a field for months and a Save button, right under the Correct button.](/findings-devblog/assets/posts/0009-correction.png)
+![The same exam with the correction form open: a field for years, a field for months and a Save button, right under the Correct button.](/assets/posts/0009-correction.png)
 
 Nothing is overwritten. An undone review stays in the database next to the record that
 cancels it, so the history of what a person decided, and changed, is still there.
 
 <figure class="ilustracao">
-  <img src="/findings-devblog/assets/posts/0009-colagem.jpg" width="1672" height="941"
+  <img src="/assets/posts/0009-colagem.jpg" width="1672" height="941"
        loading="lazy" decoding="async" alt="A finger presses Enter and a folded strip of green paper unfurls into a report.">
   <figcaption><span aria-hidden="true">/</span> Enter accepts the estimate. The report sentence uses the age the reader reviewed.</figcaption>
 </figure>

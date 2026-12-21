@@ -8,8 +8,8 @@ description: >-
   imaging, including the runs that came out wrong.
 lang: en
 
-url: "https://ricamp.github.io"
-baseurl: "/findings-devblog"
+url: "https://devblog.findings.com.br"
+baseurl: ""
 
 permalink: /:year/:month/:day/:title/
 

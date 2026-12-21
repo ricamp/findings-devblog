@@ -23,7 +23,7 @@ reports and is not a medical device. The number comes from one clinic and one pe
 I don't yet know how well it travels beyond them.
 
 <figure class="ilustracao">
-  <img src="/findings-devblog/assets/posts/0008-cianotipia.jpg" width="1672" height="941"
+  <img src="/assets/posts/0008-cianotipia.jpg" width="1672" height="941"
        loading="lazy" decoding="async" alt="Two overlapping blue handprints line up at the wrist and diverge at the fingertips.">
   <figcaption><span aria-hidden="true">/</span> Two readings of the same hand. Conceptual illustration.</figcaption>
 </figure>
@@ -87,7 +87,7 @@ report.
 
 ## Numbers
 
-![Mean absolute difference from the report, in months, with 95% confidence intervals: radiologist versus radiologist 7.43 (6.08 to 8.85, n = 120); the public-data research model P1 7.50 on the same 555-exam test; Greulich C2 6.14 (5.74 to 6.56), left of the pre-registered cut at 7.4.](/findings-devblog/assets/posts/0008-readers-ladder.png)
+![Mean absolute difference from the report, in months, with 95% confidence intervals: radiologist versus radiologist 7.43 (6.08 to 8.85, n = 120); the public-data research model P1 7.50 on the same 555-exam test; Greulich C2 6.14 (5.74 to 6.56), left of the pre-registered cut at 7.4.](/assets/posts/0008-readers-ladder.png)
 
 | Metric (sealed test, n = 555 exams, 481 patients) | Value |
 |---|---|
@@ -99,7 +99,7 @@ report.
 | By sex | F 5.73, M 6.64 |
 | By age | 0–5 y 7.57 (n = 24), 5–10 y 6.53, 10–15 y 5.93, 15+ y 4.93 |
 
-![Share of test exams with an error above 12, 18 and 24 months: P1 21.1%, 7.6% and 0.9%; Greulich C2 11.9%, 2.2% and 0.4%.](/findings-devblog/assets/posts/0008-error-tails.png)
+![Share of test exams with an error above 12, 18 and 24 months: P1 21.1%, 7.6% and 0.9%; Greulich C2 11.9%, 2.2% and 0.4%.](/assets/posts/0008-error-tails.png)
 
 An average hides the tail, so the second chart shows the tail. Roughly one exam in eight is
 still off by more than a year, and about one in fifty by more than a year and a half.

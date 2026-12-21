@@ -24,7 +24,7 @@ guessed, and a second finding fell out of the derivation: no threshold makes
 this model trustworthy enough to assert on its own.
 
 <figure class="ilustracao">
-  <img src="/findings-devblog/assets/posts/0003-relevo.jpg" width="1672" height="941"
+  <img src="/assets/posts/0003-relevo.jpg" width="1672" height="941"
        loading="lazy" decoding="async" alt="A terracotta stroke marks the gap between the highest crest and a straight line above it.">
   <figcaption><span aria-hidden="true">/</span> Even the highest score fell short of the threshold. Illustration, not to scale.</figcaption>
 </figure>

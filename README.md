@@ -1,7 +1,7 @@
 # findings-devblog
 
 Site público do devblog do **Findings** — classificador de achados em radiografia
-de tórax. Publicado em <https://ricamp.github.io/findings-devblog/>.
+de tórax. Publicado em <https://devblog.findings.com.br/>.
 
 ## Este repositório não é a fonte dos textos
 
@@ -29,7 +29,8 @@ tomada olhando o diff.
 
 | Caminho | O que é |
 |---|---|
-| `_config.yml` | Configuração do Jekyll. `baseurl` precisa bater com o nome do repositório |
+| `_config.yml` | Configuração do Jekyll. O domínio próprio usa `baseurl` vazio e imagens em `/assets/posts/` |
+| `CNAME` | Domínio personalizado do GitHub Pages. No DNS, `devblog` aponta para `ricamp.github.io` |
 | `index.html` | Índice das entradas |
 | `_layouts/` | `default.html` (moldura, tema claro/escuro) e `post.html` (entrada) |
 | `assets/style.css` | Identidade visual v1.3 — serifa = voz humana, mono = voz da máquina |

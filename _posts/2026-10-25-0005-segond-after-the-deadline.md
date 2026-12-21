@@ -77,7 +77,7 @@ also honest to say that by then the score was no longer measuring something
 Segond had learned that others had not.
 
 <figure class="ilustracao">
-  <img src="/findings-devblog/assets/posts/0005-tecido.jpg" width="1672" height="941"
+  <img src="/assets/posts/0005-tecido.jpg" width="1672" height="941"
        loading="lazy" decoding="async" alt="Loose threads meet at one red stitch and continue as a woven cloth.">
   <figcaption><span aria-hidden="true">/</span> Segond combined several approaches shared in the competition forum.</figcaption>
 </figure>
