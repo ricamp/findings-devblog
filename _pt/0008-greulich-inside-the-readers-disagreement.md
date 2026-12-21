@@ -84,7 +84,51 @@ Toda saída leva a mesma linha: sugestão para revisão de um radiologista, não
 
 ## Números
 
-![Diferença média absoluta em relação ao laudo, em meses, com intervalos de confiança de 95%: radiologista contra radiologista 7,43 (6,08 a 8,85, n = 120); o modelo de pesquisa P1, de dados públicos, 7,50 no mesmo teste de 555 exames; Greulich C2 6,14 (5,74 a 6,56), à esquerda do corte pré-registrado de 7,4.](/assets/posts/0008-readers-ladder.png)
+<!-- grafico:0008-readers-ladder -->
+<figure class="grafico">
+<figcaption><strong>Dentro da discordância entre leitores</strong><span>diferença média absoluta em relação ao laudo, em meses; menor é melhor</span></figcaption>
+<svg role="img" aria-label="Diferença média absoluta em relação ao laudo, em meses, com intervalos de confiança de 95%: radiologista contra radiologista 7,43 (6,08 a 8,85, n = 120); o modelo de pesquisa P1, de dados públicos, 7,50 no mesmo teste de 555 exames; Greulich C2 6,14 (5,74 a 6,56), à esquerda do corte pré-registrado de 7,4." width="100%" height="300" fill="currentColor">
+<text x="0" y="14" class="g-nome" text-anchor="start">Radiologista × radiologista</text>
+<text x="100%" y="14" class="g-valor" text-anchor="end">7,43</text>
+<line x1="0" y1="36" x2="100%" y2="36" class="g-trilho" stroke="currentColor"></line>
+<line x1="59.60%" y1="25" x2="59.60%" y2="47" class="g-corte" stroke="currentColor"></line>
+<line x1="27.92%" y1="36" x2="94.40%" y2="36" class="g-ic g-ref" stroke="currentColor"></line>
+<line x1="27.92%" y1="31" x2="27.92%" y2="41" class="g-ic g-ref" stroke="currentColor"></line>
+<line x1="94.40%" y1="31" x2="94.40%" y2="41" class="g-ic g-ref" stroke="currentColor"></line>
+<circle cx="60.32%" cy="36" r="6" class="g-ponto g-ref"></circle>
+<text x="0" y="61" class="g-nota" text-anchor="start">n = 120 · IC 95% 6,08–8,85</text>
+<text x="0" y="98" class="g-nome" text-anchor="start">P1 · dados públicos</text>
+<text x="100%" y="98" class="g-valor" text-anchor="end">7,50</text>
+<line x1="0" y1="120" x2="100%" y2="120" class="g-trilho" stroke="currentColor"></line>
+<line x1="59.60%" y1="109" x2="59.60%" y2="131" class="g-corte" stroke="currentColor"></line>
+<circle cx="62.00%" cy="120" r="6" class="g-ponto g-ref"></circle>
+<text x="0" y="145" class="g-nota" text-anchor="start">n = 555</text>
+<text x="0" y="182" class="g-nome" text-anchor="start">Greulich C2 · dados da clínica</text>
+<text x="100%" y="182" class="g-valor" text-anchor="end">6,14</text>
+<line x1="0" y1="204" x2="100%" y2="204" class="g-trilho" stroke="currentColor"></line>
+<line x1="59.60%" y1="193" x2="59.60%" y2="215" class="g-corte" stroke="currentColor"></line>
+<line x1="19.76%" y1="204" x2="39.44%" y2="204" class="g-ic g-c2" stroke="currentColor"></line>
+<line x1="19.76%" y1="199" x2="19.76%" y2="209" class="g-ic g-c2" stroke="currentColor"></line>
+<line x1="39.44%" y1="199" x2="39.44%" y2="209" class="g-ic g-c2" stroke="currentColor"></line>
+<circle cx="29.36%" cy="204" r="6" class="g-ponto g-c2"></circle>
+<text x="0" y="229" class="g-nota" text-anchor="start">n = 555 · IC 95% 5,74–6,56</text>
+<line x1="0" y1="252" x2="100%" y2="252" class="g-eixo" stroke="currentColor"></line>
+<line x1="2.00%" y1="252" x2="2.00%" y2="257" class="g-eixo" stroke="currentColor"></line>
+<text x="2.00%" y="272" class="g-nota" text-anchor="middle">5</text>
+<line x1="26.00%" y1="252" x2="26.00%" y2="257" class="g-eixo" stroke="currentColor"></line>
+<text x="26.00%" y="272" class="g-nota" text-anchor="middle">6</text>
+<line x1="50.00%" y1="252" x2="50.00%" y2="257" class="g-eixo" stroke="currentColor"></line>
+<text x="50.00%" y="272" class="g-nota" text-anchor="middle">7</text>
+<line x1="74.00%" y1="252" x2="74.00%" y2="257" class="g-eixo" stroke="currentColor"></line>
+<text x="74.00%" y="272" class="g-nota" text-anchor="middle">8</text>
+<line x1="98.00%" y1="252" x2="98.00%" y2="257" class="g-eixo" stroke="currentColor"></line>
+<text x="98.00%" y="272" class="g-nota" text-anchor="middle">9</text>
+<line x1="59.60%" y1="244" x2="59.60%" y2="280" class="g-corte" stroke="currentColor"></line>
+<text x="59.60%" y="294" class="g-nota" text-anchor="middle">corte pré-registrado: 7,4</text>
+</svg>
+<p class="grafico-nota"><span>imagens privadas de uma clínica de diagnóstico por imagem em São Paulo · só agregados</span><span>▛ não é um dispositivo médico</span></p>
+</figure>
+<!-- /grafico -->
 
 | Métrica (teste lacrado, n = 555 exames, 481 pacientes) | Valor |
 |---|---|
@@ -96,7 +140,51 @@ Toda saída leva a mesma linha: sugestão para revisão de um radiologista, não
 | Por sexo | F 5,73, M 6,64 |
 | Por idade | 0–5 a 7,57 (n = 24), 5–10 a 6,53, 10–15 a 5,93, 15+ a 4,93 |
 
-![Proporção de exames do teste com erro acima de 12, 18 e 24 meses: P1 21,1%, 7,6% e 0,9%; Greulich C2 11,9%, 2,2% e 0,4%.](/assets/posts/0008-error-tails.png)
+<!-- grafico:0008-error-tails -->
+<figure class="grafico">
+<figcaption><strong>Com que frequência ele erra feio</strong><span>proporção dos 555 exames do teste lacrado com erro acima de cada limite</span></figcaption>
+<svg role="img" aria-label="Proporção de exames do teste com erro acima de 12, 18 e 24 meses: P1 21,1%, 7,6% e 0,9%; Greulich C2 11,9%, 2,2% e 0,4%." width="100%" height="256" fill="currentColor">
+<defs><pattern id="g-hachura" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="g-risco" stroke="currentColor"></line></pattern></defs>
+<text x="0" y="14" class="g-nome" text-anchor="start">mais de 12 meses</text>
+<g transform="translate(34 0)"><line x1="0" y1="21" x2="0" y2="69" class="g-eixo" stroke="currentColor"></line></g>
+<text x="0" y="38" class="g-nota" text-anchor="start">P1</text>
+<g transform="translate(34 0)">
+<rect x="0" y="24" width="72.00%" height="18" class="g-barra g-p1"></rect>
+<g transform="translate(8 0)"><text x="72.00%" y="38" class="g-valor" text-anchor="start">21,1%</text></g>
+</g>
+<text x="0" y="62" class="g-nota" text-anchor="start">C2</text>
+<g transform="translate(34 0)">
+<rect x="0" y="48" width="40.61%" height="18" class="g-barra g-c2"></rect>
+<g transform="translate(8 0)"><text x="40.61%" y="62" class="g-valor" text-anchor="start">11,9%</text></g>
+</g>
+<text x="0" y="102" class="g-nome" text-anchor="start">mais de 18 meses</text>
+<g transform="translate(34 0)"><line x1="0" y1="109" x2="0" y2="157" class="g-eixo" stroke="currentColor"></line></g>
+<text x="0" y="126" class="g-nota" text-anchor="start">P1</text>
+<g transform="translate(34 0)">
+<rect x="0" y="112" width="25.93%" height="18" class="g-barra g-p1"></rect>
+<g transform="translate(8 0)"><text x="25.93%" y="126" class="g-valor" text-anchor="start">7,6%</text></g>
+</g>
+<text x="0" y="150" class="g-nota" text-anchor="start">C2</text>
+<g transform="translate(34 0)">
+<rect x="0" y="136" width="7.51%" height="18" class="g-barra g-c2"></rect>
+<g transform="translate(8 0)"><text x="7.51%" y="150" class="g-valor" text-anchor="start">2,2%</text></g>
+</g>
+<text x="0" y="190" class="g-nome" text-anchor="start">mais de 24 meses</text>
+<g transform="translate(34 0)"><line x1="0" y1="197" x2="0" y2="245" class="g-eixo" stroke="currentColor"></line></g>
+<text x="0" y="214" class="g-nota" text-anchor="start">P1</text>
+<g transform="translate(34 0)">
+<rect x="0" y="200" width="3.07%" height="18" class="g-barra g-p1"></rect>
+<g transform="translate(8 0)"><text x="3.07%" y="214" class="g-valor" text-anchor="start">0,9%</text></g>
+</g>
+<text x="0" y="238" class="g-nota" text-anchor="start">C2</text>
+<g transform="translate(34 0)">
+<rect x="0" y="224" width="1.36%" height="18" class="g-barra g-c2"></rect>
+<g transform="translate(8 0)"><text x="1.36%" y="238" class="g-valor" text-anchor="start">0,4%</text></g>
+</g>
+</svg>
+<p class="grafico-nota"><span>imagens privadas de uma clínica de diagnóstico por imagem em São Paulo · só agregados</span><span>▛ não é um dispositivo médico</span></p>
+</figure>
+<!-- /grafico -->
 
 Uma média esconde a cauda, então o segundo gráfico mostra a cauda. Cerca de um exame em cada oito
 ainda erra por mais de um ano, e cerca de um em cinquenta, por mais de um ano e meio.

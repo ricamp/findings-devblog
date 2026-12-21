@@ -429,6 +429,43 @@ a:hover{ text-decoration-thickness: 2px; }
 }
 .prosa .ilustracao figcaption span{ color: var(--achado); font-weight: 650; }
 
+/* Graficos em SVG, gerados por scripts/graficos_devblog.py no repo findings.
+   O SVG nao tem viewBox: estica com a coluna e a letra fica no tamanho certo.
+   Terracota e' sempre o modelo da entrada; tinta e hachura, a referencia. */
+.prosa .grafico{
+  margin: 36px 0 40px;
+  padding: 18px 0 14px;
+  border-top: 1px solid var(--tinta);
+  border-bottom: 1px solid var(--linha);
+}
+.grafico figcaption{ margin: 0 0 24px; }
+.grafico figcaption strong{ display: block; font: 600 22px/1.25 var(--serif); letter-spacing: -.01em; }
+.grafico figcaption span{ display: block; margin-top: 6px; color: var(--tinta-2); font: 400 13px/1.5 var(--mono); }
+.grafico svg{ display: block; width: 100%; overflow: visible; }
+.grafico text{ font-family: var(--mono); font-size: 13px; fill: var(--tinta); }
+.grafico .g-nota{ font-size: 12px; fill: var(--tinta-2); }
+.grafico .g-valor{ font-weight: 600; }
+.grafico line{ stroke-width: 1; }
+.grafico .g-trilho{ stroke: var(--linha); }
+.grafico .g-eixo{ stroke: var(--linha-forte); }
+.grafico .g-corte{ stroke: var(--tinta-2); stroke-dasharray: 3 3; }
+.grafico .g-ic{ stroke-width: 2; }
+.grafico .g-ic.g-ref{ stroke: var(--tinta-2); }
+.grafico .g-ic.g-c2{ stroke: var(--achado); }
+.grafico .g-ponto{ fill: var(--tinta); stroke: var(--papel); stroke-width: 2; }
+.grafico .g-ponto.g-c2, .grafico .g-barra.g-c2{ fill: var(--achado); }
+.grafico .g-barra.g-p1{ fill: url(#g-hachura); stroke: var(--tinta-2); }
+.grafico .g-risco{ stroke: var(--tinta-2); stroke-width: 1.5; }
+.prosa .grafico-nota{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin: 22px 0 0;
+  color: var(--tinta-2);
+  font: 400 12px/1.5 var(--mono);
+}
+
 .prosa hr{
   border: 0;
   border-top: 1px solid var(--linha);
