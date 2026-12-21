@@ -1,0 +1,14 @@
+---
+layout: default
+title: "Modelos"
+permalink: /pt/modelos/
+par: /models/
+resumo: "Os quatro modelos do Findings: o que cada um lê, em que estado está e todas as entradas sobre ele."
+---
+{% capture apresentacao %}
+O <b>Findings</b> é um projeto de visão computacional para imagem médica, feito de modelos
+separados. Dois leem radiografias de tórax, um lê ressonância de joelho e um estima a idade óssea
+em uma radiografia de mão. Cada resultado pode ser inspecionado antes de virar uma frase de laudo,
+e um radiologista revisa essa frase.
+{% endcapture %}
+{% include pagina-modelos.html lede="O que cada modelo lê e em que estado está." apresentacao=apresentacao %}

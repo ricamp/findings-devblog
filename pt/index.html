@@ -1,0 +1,13 @@
+---
+layout: default
+permalink: /pt/
+par: /
+---
+{% capture apresentacao %}
+O <b>Findings</b> é um projeto de visão computacional para imagem médica. Seus modelos leem
+radiografias de tórax, ressonâncias de joelho e radiografias de mão, e o que eles detectam ou
+medem deve virar texto de laudo, sempre revisado por um radiologista. <a href="{{ '/pt/modelos/' |
+relative_url }}">Conheça os quatro modelos</a>. Este devblog é o registro público dessa construção,
+inclusive das rodadas que deram errado.
+{% endcapture %}
+{% include pagina-indice.html apresentacao=apresentacao %}

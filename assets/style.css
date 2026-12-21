@@ -612,7 +612,16 @@ a:hover{ text-decoration-thickness: 2px; }
 }
 .destaque .destaque-figura{ grid-column: 1 / span 8; align-self: start; }
 .destaque .destaque-texto{ grid-column: 9 / -1; align-self: end; }
-.destaque:not(.destaque-capa) .destaque-texto{ grid-column: 1 / span 9; }
+/* sem capa: titulo a esquerda, resumo na coluna da direita, na base do titulo */
+.destaque:not(.destaque-capa) .destaque-texto{
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+}
+.destaque:not(.destaque-capa) .destaque-texto > *{ grid-column: 1 / span 8; }
+.destaque:not(.destaque-capa) .entrada-titulo{ margin-bottom: 0; }
+.destaque:not(.destaque-capa) .destaque-texto > .entrada-resumo{ grid-column: 9 / -1; grid-row: 1 / span 3; margin: 0 0 .5em; }
 .destaque .entrada-titulo{
   font-size: clamp(44px, 5.6vw, 92px);
   line-height: .98;
@@ -648,10 +657,10 @@ a:hover{ text-decoration-thickness: 2px; }
   align-items: start;
   border-top-color: var(--tinta);
 }
-.cartao-estreia.capa-esq .cartao-capa{ grid-column: 1 / span 7; }
+.cartao-estreia.capa-esq .cartao-capa{ grid-column: 1 / span 8; }
 .cartao-estreia.capa-esq .cartao-texto{ grid-column: 9 / -1; }
-.cartao-estreia.capa-dir .cartao-capa{ grid-column: 7 / -1; grid-row: 1; }
-.cartao-estreia.capa-dir .cartao-texto{ grid-column: 1 / span 5; grid-row: 1; }
+.cartao-estreia.capa-dir .cartao-capa{ grid-column: 5 / -1; grid-row: 1; }
+.cartao-estreia.capa-dir .cartao-texto{ grid-column: 1 / span 4; grid-row: 1; }
 .cartao-estreia .entrada-titulo{
   font-size: clamp(32px, 3.4vw, 54px);
   line-height: 1.02;
@@ -820,9 +829,9 @@ a:hover{ text-decoration-thickness: 2px; }
   margin-bottom: clamp(72px, 8vw, 128px);
   align-items: start;
 }
-.linhagem.capa-esq .linhagem-capa{ grid-column: 1 / span 7; }
+.linhagem.capa-esq .linhagem-capa{ grid-column: 1 / span 8; }
 .linhagem.capa-esq .linhagem-texto{ grid-column: 9 / -1; }
-.linhagem.capa-dir .linhagem-capa{ grid-column: 6 / -1; grid-row: 1; }
+.linhagem.capa-dir .linhagem-capa{ grid-column: 5 / -1; grid-row: 1; }
 .linhagem.capa-dir .linhagem-texto{ grid-column: 1 / span 4; grid-row: 1; }
 .linhagem.sem-capa .linhagem-texto{ grid-column: 1 / span 8; }
 .linhagem-nome{
@@ -839,10 +848,50 @@ a:hover{ text-decoration-thickness: 2px; }
   margin: 0 0 22px;
 }
 .linhagem-resumo{ font-size: 17px; color: var(--tinta-2); margin: 0 0 28px; text-wrap: pretty; }
-.linhagem-entradas{ list-style: none; padding: 0; margin: 0; }
-.linhagem-entradas .entrada{ padding: 14px 0; }
-.linhagem-entradas .entrada-titulo{ font-size: 20px; line-height: 1.25; margin: 0; }
-.linhagem-entradas .entrada-meta{ margin-bottom: 4px; }
+/* as entradas do modelo, na largura toda: 6 + 3 + 3 (a quarta em diante, 3 cada);
+   em par, 7 + 5; sozinha, titulo a esquerda e resumo a direita */
+.linhagem-entradas{
+  grid-column: 1 / -1;
+  list-style: none;
+  padding: 0;
+  margin: clamp(32px, 3.4vw, 56px) 0 0;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 40px;
+}
+.linhagem-entradas > .entrada,
+.linhagem-entradas > .entrada:last-child{
+  grid-column: span 3;
+  border: 0;
+  border-top: 1px solid var(--linha-forte);
+  padding: 14px 0 0;
+}
+.linhagem-entradas > .entrada-guia{ grid-column: span 6; }
+.linhagem-entradas.duas > .entrada-guia{ grid-column: span 7; }
+.linhagem-entradas.duas > .entrada:last-child{ grid-column: span 5; }
+.linhagem-entradas .entrada-meta{ margin-bottom: 8px; }
+.linhagem-entradas .entrada-titulo{ font-size: clamp(21px, 1.7vw, 26px); line-height: 1.15; margin: 0 0 12px; }
+.linhagem-entradas .entrada-guia .entrada-titulo{ font-size: clamp(30px, 3vw, 46px); line-height: 1.05; margin-bottom: 14px; }
+.linhagem-entradas .entrada-resumo{
+  font-size: 16px;
+  color: var(--tinta-2);
+  margin: 0;
+  max-width: 56ch;
+  text-wrap: pretty;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+.linhagem-entradas .entrada-guia .entrada-resumo{ font-size: 17px; max-width: 64ch; }
+.linhagem-entradas.uma > .entrada{
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+.linhagem-entradas.uma .entrada-topo{ grid-column: 1 / span 6; }
+.linhagem-entradas.uma .entrada-resumo{ grid-column: 7 / -1; }
 
 /* ============================================================
    404
@@ -880,6 +929,8 @@ a:hover{ text-decoration-thickness: 2px; }
   .destaque .destaque-texto,
   .destaque:not(.destaque-capa) .destaque-texto{ grid-column: 1 / -1; }
   .destaque .destaque-texto{ max-width: 46em; }
+  .destaque:not(.destaque-capa) .destaque-texto{ display: block; }
+  .destaque:not(.destaque-capa) .entrada-titulo{ margin-bottom: 22px; }
 
   .sumario > .cartao-estreia{ row-gap: 22px; }
   .cartao-estreia.capa-esq .cartao-capa,
@@ -925,6 +976,12 @@ a:hover{ text-decoration-thickness: 2px; }
   .linhagem.capa-esq .linhagem-texto,
   .linhagem.capa-dir .linhagem-texto,
   .linhagem.sem-capa .linhagem-texto{ grid-column: 1 / span 5; grid-row: 2; }
+  .linhagem-entradas{ margin-top: 8px; }
+  .linhagem-entradas > .entrada-guia,
+  .linhagem-entradas.duas > .entrada-guia,
+  .linhagem-entradas.duas > .entrada:last-child,
+  .linhagem-entradas.uma .entrada-topo,
+  .linhagem-entradas.uma .entrada-resumo{ grid-column: 1 / -1; }
 
   .pagina-404 .quatro,
   .pagina-404 .quatro-texto,
@@ -951,9 +1008,15 @@ a:hover{ text-decoration-thickness: 2px; }
   .folha > .grade > .aviso,
   .linhagem.capa-esq .linhagem-texto,
   .linhagem.capa-dir .linhagem-texto,
-  .linhagem.sem-capa .linhagem-texto{ grid-column: 1 / -1; }
+  .linhagem.sem-capa .linhagem-texto,
+  .linhagem-entradas > .entrada,
+  .linhagem-entradas > .entrada:last-child{ grid-column: 1 / -1; }
+  .linhagem-entradas{ row-gap: 28px; }
 
   .topo-nav{ gap: 14px; }
+  /* logo + Modelos + lingua + tema na mesma linha; a tecla t nao serve no celular */
+  .topo .marca{ white-space: nowrap; }
+  .tema-tecla{ display: none; }
   .manchete .lede{ font-size: 34px; }
   .destaque .entrada-titulo{ font-size: 44px; }
   .folha .cabeca h1{ font-size: 40px; line-height: 1.02; }
@@ -1223,3 +1286,38 @@ a:hover{ text-decoration-thickness: 2px; }
 }
 /* /models/: o rotulo ja' tem o fio forte; a primeira linhagem nao repete */
 .indice-rotulo + .linhagem{ border-top: 0; padding-top: 0; }
+
+/* /models/ de 641 a 1339 px: a coluna de texto ao lado da capa ficaria mais alta que ela
+   e abriria um vao; a capa ocupa a largura e nome e texto dividem a linha de baixo */
+@media (min-width: 641px) and (max-width: 1339px){
+  .linhagem{ row-gap: 24px; }
+  .linhagem.capa-esq .linhagem-capa,
+  .linhagem.capa-dir .linhagem-capa{ grid-column: 1 / -1; grid-row: 1; }
+  .linhagem.capa-esq .linhagem-texto,
+  .linhagem.capa-dir .linhagem-texto,
+  .linhagem.sem-capa .linhagem-texto{
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--vao);
+  }
+  .linhagem-texto > *{ grid-column: 1; }
+  .linhagem-texto > .linhagem-resumo{ grid-column: 2; grid-row: 1 / -1; margin: 0; }
+  .linhagem-texto > .linhagem-descricao{ margin-bottom: 8px; }
+  .linhagem-entradas{ margin-top: 8px; }
+}
+
+/* indice, de 1100 a 1339 px: resumo mais curto para nao passar da altura da capa */
+@media (min-width: 1100px) and (max-width: 1339px){
+  .cartao-estreia .entrada-titulo{ font-size: 32px; }
+  .cartao-estreia .entrada-resumo{
+    font-size: 16px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+    overflow: hidden;
+  }
+}

@@ -43,6 +43,7 @@
 {%- assign mc_a = site.data.modelos[mc_chave].assinatura -%}
 {%- capture mc_params -%}
 {"modelo":{{ mc_chave | jsonify }}
+{%- if t.fichas[mc_chave] %},"descricao":{{ t.fichas[mc_chave] | jsonify }}{% endif -%}
 {%- if mc_a.efeito == 'heatmap' -%}
 ,"assinatura":{"efeito":"heatmap","predefinicao":"profundo","fundo":{{ mc_a.fundo | default: 0.5 | jsonify }},"params":{{ mc_a.params | jsonify }}}
 {%- endif -%}
@@ -58,7 +59,7 @@
        data-marca-params="{{ mc_params | escape }}"
        data-marca-dados="{{ mc_dados | escape }}"
        data-marca-reativo
-       role="img" aria-label="findings/{{ mc_chave }} cover — not a medical device"
+       role="img" aria-label="findings/{{ mc_chave }}, {{ t.capa }} — {{ t.nao_dispositivo }}"
        style="--marca-cols:{{ mc_cols }};--marca-linhas:{{ mc_linhas }};--marca-cols-estreita:{{ mc_cols_e }};--marca-linhas-estreita:{{ mc_linhas_e }}"></pre>
   <noscript>
     <picture>
@@ -66,7 +67,7 @@
       <source media="(max-width: 640px)" srcset="{{ mc_capas }}-quadrado-claro.png">
       <source media="(prefers-color-scheme: dark)" srcset="{{ mc_capas }}-previa-escuro.png">
       <img src="{{ mc_capas }}-previa-claro.png" width="1200" height="630"
-           alt="findings/{{ mc_chave }} cover — not a medical device">
+           alt="findings/{{ mc_chave }}, {{ t.capa }} — {{ t.nao_dispositivo }}">
     </picture>
   </noscript>
 </figure>

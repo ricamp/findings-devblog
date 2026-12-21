@@ -1,0 +1,6 @@
+{%- comment -%}
+  Lingua da pagina: `l` (en|pt) e `t` (site.textos da lingua). Chamar no alto de cada
+  layout e de cada include de pagina; os nomes valem para o resto do arquivo.
+{%- endcomment -%}
+{%- assign l = page.lang | default: site.lang | slice: 0, 2 -%}
+{%- assign t = site.textos[l] -%}

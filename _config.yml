@@ -30,6 +30,192 @@ plugins:
 feed:
   path: feed.xml
 
+# Duas linguas. O ingles vive em _posts/ e nos enderecos de sempre; o portugues e'
+# a colecao _pt/ (gerada, como _posts/) sob /pt/. O GitHub Pages nao aceita plugin de
+# traducao, entao a lingua sai de page.lang e os textos da moldura, do bloco `textos`.
+collections:
+  pt:
+    output: true
+
+defaults:
+  - scope: { path: "", type: pt }
+    values: { lang: pt-BR }
+  - scope: { path: pt }
+    values: { lang: pt-BR }
+
+textos:
+  en:
+    raiz: /
+    tagline: "Training AI vision models in public, one measured result at a time."
+    descricao: >-
+      Public record of building Findings — training AI vision models for medical
+      imaging, including the runs that came out wrong.
+    feed: /feed.xml
+    modelos_url: /models/
+    contato_url: /contact/
+    institucional: "https://findings.com.br/?lang=en"
+    modelos: Models
+    contato: Contact
+    feed_nome: Atom feed
+    tema: theme
+    tema_rotulo: Toggle light and dark theme
+    rodape: |-
+      a research and portfolio project.<br>
+      Not a medical device. Not cleared by any regulator.<br>
+      © 2026 ricamp. All rights reserved.
+    entradas: "Entries · newest first"
+    por_modelo: Entries by model
+    entrada: Entry
+    n_uma: entry
+    n_varias: entries
+    data: Date
+    modelo: Model
+    antes: earlier
+    depois: later
+    todas: all entries
+    nao_dispositivo: not a medical device
+    capa: cover
+    aviso: >-
+      <b>Not a medical device.</b> Findings is a research and portfolio project. It is
+      not cleared by ANVISA, the FDA, or any regulator, and nothing it produces should
+      be used to make a decision about a patient. Every output carries a human-review
+      flag by design: a radiologist reads it, and the radiologist signs it.
+    dados: >-
+      Damoiseau, Segond and Abreu were trained on public research datasets. Greulich v0
+      was trained on private images from a diagnostic imaging clinic in São Paulo,
+      Brazil. No image from the clinic is published here.
+    dados_correcao: >-
+      Corrected on 2026-12-21: until then this notice said all the data was public,
+      which stopped being true with Greulich v0.
+    dados_modelo:
+      publico: "The data behind this model comes from public research datasets."
+      greulich: >-
+        Greulich v0 was trained on private images from a diagnostic imaging clinic in
+        São Paulo, Brazil. No image from the clinic is published here.
+    sobre:
+      damoiseau:
+        estado: v2 trained, frozen as the effusion reference
+        texto: >-
+          The first model. It scores a frontal chest radiograph for pleural effusion.
+          Version 2 was trained on all 112,120 images of NIH ChestX-ray14 and is now
+          frozen: it is the reference Abreu is measured against. The name comes from the
+          curve that describes the upper border of a pleural effusion.
+      segond:
+        estado: competition closed
+        texto: >-
+          Looks for twelve findings on knee MRI. It was built for the RSNA Knee Abnormality
+          Detection competition, which closed on 22 October 2026, and finished at 0.958 on
+          the public leaderboard and 0.942 on the private one. The name comes from a small
+          fracture that usually means a torn anterior cruciate ligament.
+      greulich:
+        estado: v0 frozen, internal shadow use
+        texto: >-
+          Estimates bone age from a hand and wrist radiograph. In a sealed test of 555 exams
+          it landed 6.14 months from the radiologist's report on average (95% CI 5.74–6.56). On
+          120 of those exams, two radiologists differed by 7.43. That is one clinic and one
+          time period. The name comes from the Greulich–Pyle atlas.
+      abreu:
+        estado: v1 trained
+        texto: >-
+          Scores fourteen findings on a frontal chest radiograph, seven of them the main
+          ones: effusion, pneumothorax, cardiomegaly, edema, consolidation, nodule and mass.
+          It is meant to flag findings for the radiologist, not to replace the reading. The
+          name honors Manoel de Abreu, who made chest radiographs cheap enough for mass
+          screening.
+  pt:
+    raiz: /pt/
+    tagline: "Treinando modelos de visão computacional em público, um resultado medido por vez."
+    descricao: >-
+      Registro público da construção do Findings: modelos de visão computacional para
+      imagem médica, inclusive as rodadas que deram errado.
+    feed: /pt/feed.xml
+    modelos_url: /pt/modelos/
+    contato_url: /pt/contato/
+    institucional: "https://findings.com.br/"
+    modelos: Modelos
+    contato: Contato
+    feed_nome: Feed Atom
+    tema: tema
+    tema_rotulo: Alternar entre tema claro e escuro
+    rodape: |-
+      um projeto de pesquisa e portfólio.<br>
+      Não é um dispositivo médico. Não foi liberado por nenhum órgão regulador.<br>
+      © 2026 ricamp. Todos os direitos reservados.
+    entradas: "Entradas · mais recentes primeiro"
+    por_modelo: Entradas por modelo
+    entrada: Entrada
+    n_uma: entrada
+    n_varias: entradas
+    data: Data
+    modelo: Modelo
+    antes: anterior
+    depois: próxima
+    todas: todas as entradas
+    nao_dispositivo: não é um dispositivo médico
+    capa: capa
+    aviso: >-
+      <b>Não é um dispositivo médico.</b> O Findings é um projeto de pesquisa e portfólio.
+      Não foi liberado pela ANVISA, pela FDA nem por qualquer órgão regulador, e nada do que
+      ele produz deve ser usado para decidir sobre um paciente. Toda saída leva, por projeto,
+      um aviso de revisão humana: um radiologista lê, e é o radiologista quem assina.
+    dados: >-
+      Damoiseau, Segond e Abreu foram treinados com datasets públicos de pesquisa. O Greulich
+      v0 foi treinado com imagens privadas de uma clínica de diagnóstico por imagem em São
+      Paulo. Nenhuma imagem da clínica é publicada aqui.
+    dados_correcao: >-
+      Corrigido em 21/12/2026: até então, este aviso dizia que todos os dados eram públicos,
+      o que deixou de ser verdade com o Greulich v0.
+    dados_modelo:
+      publico: "Os dados deste modelo vêm de datasets públicos de pesquisa."
+      greulich: >-
+        O Greulich v0 foi treinado com imagens privadas de uma clínica de diagnóstico por
+        imagem em São Paulo. Nenhuma imagem da clínica é publicada aqui.
+    tags:
+      new model: novo modelo
+      major model update: grande atualização
+      model update: atualização de modelo
+      new engine: novo motor
+      major engine update: grande atualização de motor
+      engine update: atualização de motor
+      feature: recurso
+      bugfix: correção
+    fichas:
+      damoiseau: "RX de tórax · frontal · derrame pleural"
+      segond: "RM · joelho"
+      ernst: "camada de decisão"
+      greulich: "RX · mão e punho · idade óssea"
+      abreu: "RX de tórax · frontal · 14 achados"
+    sobre:
+      damoiseau:
+        estado: v2 treinada, congelada como referência para derrame
+        texto: >-
+          O primeiro modelo. Pontua uma radiografia frontal de tórax para derrame pleural. A
+          versão 2 foi treinada nas 112.120 imagens do NIH ChestX-ray14 e está congelada: é a
+          referência com que o Abreu é comparado. O nome vem da curva que descreve a borda
+          superior de um derrame pleural.
+      segond:
+        estado: competição encerrada
+        texto: >-
+          Procura doze achados na ressonância de joelho. Foi construído para a competição RSNA
+          Knee Abnormality Detection, encerrada em 22 de outubro de 2026, e terminou com 0,958
+          no placar público e 0,942 no privado. O nome vem de uma pequena fratura que quase
+          sempre indica ruptura do ligamento cruzado anterior.
+      greulich:
+        estado: v0 congelada, uso interno em modo sombra
+        texto: >-
+          Estima a idade óssea a partir de uma radiografia de mão e punho. Em um teste lacrado
+          de 555 exames, ficou em média a 6,14 meses do laudo do radiologista (IC 95%
+          5,74–6,56). Em 120 desses exames, dois radiologistas diferiram em 7,43. São dados
+          de uma única clínica e de um único período. O nome vem do atlas de Greulich–Pyle.
+      abreu:
+        estado: v1 treinada
+        texto: >-
+          Pontua quatorze achados em uma radiografia frontal de tórax. Os sete principais são
+          derrame, pneumotórax, cardiomegalia, edema, consolidação, nódulo e massa. Serve para
+          sinalizar achados ao radiologista, não para substituir a leitura. O nome homenageia
+          Manoel de Abreu, que tornou a radiografia de tórax barata o bastante para o
+          rastreamento em massa.
+
 sass:
   style: compressed
 

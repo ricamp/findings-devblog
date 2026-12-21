@@ -1,0 +1,2 @@
+{%- comment -%} Etiqueta da entrada. `data-tag` guarda o nome original, que o eggs.js procura. {%- endcomment -%}
+<span class="etiqueta" data-tag="{{ include.tag }}">{{ t.tags[include.tag] | default: include.tag }}</span>

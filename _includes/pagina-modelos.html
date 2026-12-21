@@ -1,0 +1,67 @@
+{% comment %}
+  Versao C · Editorial: uma pagina-dupla por linhagem (capa grande de um lado,
+  nome em serifa, descricao, estado e texto do modelo do outro), alternando o lado, e
+  embaixo as entradas na largura toda: a mais recente maior, as demais ao lado. Estado e texto vem de `textos.<lingua>.sobre` no _config.yml: o
+  resumo da entrada de estreia envelhece. Modelo novo precisa de uma linha la.
+{% endcomment %}
+{% include idioma.html %}
+{% if l == "pt" %}{% assign entradas = site.pt | sort: "numero" | reverse %}{% else %}{% assign entradas = site.posts %}{% endif %}
+<section class="manchete grade">
+<p class="lede">{{ include.lede }}</p>
+
+<p class="sub-lede">{{ include.apresentacao }}</p>
+</section>
+
+<p class="rotulo indice-rotulo">{{ t.por_modelo }}</p>
+
+{% assign chaves = entradas | map: "model_key" | uniq %}
+{% assign n_linhagem = 0 %}
+{% for chave in chaves %}
+  {% assign doModelo = entradas | where: "model_key", chave %}
+  {% assign primeiro = doModelo | first %}
+  {% assign estreia = doModelo | where: "tag", "new model" | last %}
+  {% unless estreia %}{% assign estreia = doModelo | last %}{% endunless %}
+  {% assign ficha = site.data.modelos[chave] %}
+  {% assign previa = '/assets/capas/' | append: chave | append: '-previa-claro.png' %}
+  {% assign tem_capa = site.static_files | where: 'path', previa | size %}
+  {% assign n_linhagem = n_linhagem | plus: 1 %}
+  {% assign lado = n_linhagem | modulo: 2 %}
+<section class="linhagem grade {% if lado == 1 %}capa-esq{% else %}capa-dir{% endif %}{% if tem_capa == 0 %} sem-capa{% endif %}">
+  {% if tem_capa > 0 %}
+  <div class="linhagem-capa">
+    <a class="capa-link" href="{{ estreia.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    {% include marca-capa.html modelo=chave classe="capa-larga" %}
+    </a>
+  </div>
+  {% endif %}
+  <div class="linhagem-texto">
+    <p class="rotulo">{{ primeiro.model_key | capitalize }} · {% assign n_entradas = doModelo | size %}{{ n_entradas }} {% if n_entradas == 1 %}{{ t.n_uma }}{% else %}{{ t.n_varias }}{% endif %}</p>
+    <h2 class="linhagem-nome">{{ primeiro.model_key | capitalize }}</h2>
+    {% assign descricao = t.fichas[chave] | default: ficha.descricao %}
+    {% if descricao %}<p class="linhagem-descricao">{{ descricao }}</p>{% endif %}
+    {% assign sobre = t.sobre[chave] %}
+    {% if sobre.estado %}<p class="linhagem-descricao">{{ sobre.estado }}</p>{% endif %}
+    <p class="linhagem-resumo">{{ sobre.texto | default: estreia.resumo }}</p>
+  </div>
+  <ol class="linhagem-entradas{% if n_entradas == 1 %} uma{% elsif n_entradas == 2 %} duas{% endif %}">
+    {% for post in doModelo %}
+    <li class="entrada{% if forloop.first %} entrada-guia{% endif %}">
+      <div class="entrada-topo">
+        <p class="entrada-meta">
+          <span>{{ post.numero }}</span>
+          <span>{{ post.date | date: "%Y-%m-%d" }}</span>
+          {% if forloop.first %}<span>{{ post.model }}</span>{% endif %}
+          {% if post.tag %}{% include etiqueta.html tag=post.tag %}{% endif %}
+        </p>
+        <h3 class="entrada-titulo"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      </div>
+      {% if post.resumo %}<p class="entrada-resumo">{{ post.resumo }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}
+
+<div class="grade">
+<p class="aviso">{{ t.aviso }} {{ t.dados }} {{ t.dados_correcao }}</p>
+</div>

@@ -1,0 +1,125 @@
+{% comment %}
+  Versao C · Editorial: o indice e' o sumario de uma revista.
+  - manchete: a legenda do site em serifa grande, o paragrafo de apresentacao ao lado;
+  - destaque: a entrada mais recente, com a capa viva larga se for estreia de modelo;
+  - sumario: as demais numa grade de 12 com tamanhos desiguais. Estreia vira uma
+    pagina-dupla (capa de um lado, texto do outro, alternando o lado). Entre duas
+    estreias, as entradas de texto dividem a linha: sozinha vira faixa larga; em par,
+    7 + 5 (e 5 + 7 na linha seguinte); sobrando tres, 4 + 4 + 4.
+
+  "Estreia" e' a mesma regra do post.html: arte_ascii no front matter e capa do kit
+  para o modelo em assets/capas/.
+{% endcomment %}
+{% include idioma.html %}
+{% if l == "pt" %}{% assign entradas = site.pt | sort: "numero" | reverse %}{% else %}{% assign entradas = site.posts %}{% endif %}
+{% assign codigos = "" %}
+{% for post in entradas %}
+  {% assign codigo = "T" %}
+  {% if post.arte_ascii and post.model_key %}
+    {% assign previa = '/assets/capas/' | append: post.model_key | append: '-previa-claro.png' %}
+    {% assign achou = site.static_files | where: 'path', previa | size %}
+    {% if achou > 0 %}{% assign codigo = "E" %}{% endif %}
+  {% endif %}
+  {% assign codigos = codigos | append: codigo %}
+{% endfor %}
+{% assign cods = codigos | split: "" %}
+{% assign ultimo = entradas | size | minus: 1 %}
+
+<section class="manchete grade">
+  <p class="lede">{{ t.tagline }}</p>
+  <p class="sub-lede">{{ include.apresentacao }}</p>
+</section>
+
+<p class="rotulo indice-rotulo">{{ t.entradas }}</p>
+
+{% assign destaque = entradas.first %}
+{% if destaque %}
+<article class="destaque entrada grade{% if cods[0] == 'E' %} destaque-capa{% endif %}">
+  {% if cods[0] == 'E' %}
+  <div class="destaque-figura">
+    <a class="capa-link" href="{{ destaque.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    {% include marca-capa.html modelo=destaque.model_key numero=destaque.numero data=destaque.date versao=destaque.model commit=destaque.commit classe="capa-larga" %}
+    </a>
+  </div>
+  {% endif %}
+  <div class="destaque-texto">
+    <p class="cartao-numero">{{ destaque.numero }}</p>
+    <p class="entrada-meta">
+      <span>{{ destaque.date | date: "%Y-%m-%d" }}</span>
+      {% if destaque.model %}<span>{{ destaque.model }}</span>{% endif %}
+      {% if destaque.tag %}{% include etiqueta.html tag=destaque.tag %}{% endif %}
+    </p>
+    <h2 class="entrada-titulo"><a href="{{ destaque.url | relative_url }}">{{ destaque.title }}</a></h2>
+    {% if destaque.resumo %}<p class="entrada-resumo">{{ destaque.resumo }}</p>{% endif %}
+  </div>
+</article>
+{% endif %}
+
+<ol class="sumario grade">
+  {% assign pos = 0 %}
+  {% assign n_estreias = 0 %}
+  {% for post in entradas offset:1 %}
+    {% assign i = forloop.index %}
+    {% if cods[i] == "E" %}
+      {% assign pos = 0 %}
+      {% assign n_estreias = n_estreias | plus: 1 %}
+      {% assign lado = n_estreias | modulo: 2 %}
+  <li class="entrada cartao cartao-estreia {% if lado == 1 %}capa-esq{% else %}capa-dir{% endif %}">
+    <div class="cartao-capa">
+      <a class="capa-link" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      {% include marca-capa.html modelo=post.model_key numero=post.numero data=post.date versao=post.model commit=post.commit %}
+      </a>
+    </div>
+    <div class="cartao-texto">
+      <p class="cartao-numero">{{ post.numero }}</p>
+      <p class="entrada-meta">
+        <span>{{ post.date | date: "%Y-%m-%d" }}</span>
+        {% if post.model %}<span>{{ post.model }}</span>{% endif %}
+        {% if post.tag %}{% include etiqueta.html tag=post.tag %}{% endif %}
+      </p>
+      <h2 class="entrada-titulo"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      {% if post.resumo %}<p class="entrada-resumo">{{ post.resumo }}</p>{% endif %}
+    </div>
+  </li>
+    {% else %}
+      {% assign pos = pos | plus: 1 %}
+      {% assign adiante = 0 %}
+      {% for j in (i..ultimo) %}
+        {% if cods[j] == "E" %}{% break %}{% endif %}
+        {% assign adiante = adiante | plus: 1 %}
+      {% endfor %}
+      {% assign k = pos | minus: 1 %}
+      {% assign tam = k | plus: adiante %}
+      {% assign resto_tres = tam | modulo: 2 %}
+      {% assign inicio_tres = tam | minus: 3 %}
+      {% if tam == 1 %}
+        {% assign forma = "faixa" %}
+      {% elsif resto_tres == 1 and k >= inicio_tres %}
+        {% assign forma = "terco" %}
+      {% else %}
+        {% assign linha = k | divided_by: 2 | modulo: 2 %}
+        {% assign primeiro = k | modulo: 2 %}
+        {% if linha == 0 and primeiro == 0 %}{% assign forma = "largo" %}
+        {% elsif linha == 0 %}{% assign forma = "estreito" %}
+        {% elsif primeiro == 0 %}{% assign forma = "estreito" %}
+        {% else %}{% assign forma = "largo" %}{% endif %}
+      {% endif %}
+  <li class="entrada cartao cartao-{{ forma }}">
+    <p class="cartao-numero">{{ post.numero }}</p>
+    <div class="cartao-texto">
+      <p class="entrada-meta">
+        <span>{{ post.date | date: "%Y-%m-%d" }}</span>
+        {% if post.model %}<span>{{ post.model }}</span>{% endif %}
+        {% if post.tag %}{% include etiqueta.html tag=post.tag %}{% endif %}
+      </p>
+      <h2 class="entrada-titulo"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      {% if post.resumo %}<p class="entrada-resumo">{{ post.resumo }}</p>{% endif %}
+    </div>
+  </li>
+    {% endif %}
+  {% endfor %}
+</ol>
+
+<div class="grade">
+<p class="aviso">{{ t.aviso }} {{ t.dados }}</p>
+</div>

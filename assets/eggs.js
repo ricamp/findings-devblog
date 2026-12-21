@@ -151,7 +151,7 @@
 
     var tags = document.querySelectorAll('.etiqueta');
     for (var i = 0; i < tags.length; i++) {
-      if (tags[i].textContent.trim().toLowerCase() !== 'bugfix') continue;
+      if ((tags[i].getAttribute('data-tag') || tags[i].textContent).trim().toLowerCase() !== 'bugfix') continue;
       /* a entrada no indice, ou o cabecalho quando a tag esta dentro do post */
       var caixa = tags[i].closest('.entrada') || tags[i].closest('.cabeca');
       if (!caixa) continue;
@@ -176,8 +176,11 @@
     var pos = 0;
 
     var TAGLINE = 'Damoiseau v1 · finding detected · awaiting radiologist';
-    var LAUDO = 'Focal opacity, <b>right upper lobe</b>. Calibrated probability <b>0.6764</b>. ' +
-                '⚑ mandatory human review.';
+    var LAUDO = document.documentElement.lang.slice(0, 2) === 'pt'
+      ? 'Opacidade focal, <b>lobo superior direito</b>. Probabilidade calibrada <b>0,6764</b>. ' +
+        '⚑ revisão humana obrigatória.'
+      : 'Focal opacity, <b>right upper lobe</b>. Calibrated probability <b>0.6764</b>. ' +
+        '⚑ mandatory human review.';
 
     var caixa = null, tela = null, legenda = null, raf = null, prazo = null, t0 = 0, grade = null;
     var taglineOriginal = null;

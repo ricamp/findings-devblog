@@ -1,0 +1,27 @@
+---
+layout: null
+permalink: /pt/feed.xml
+---
+{%- assign t = site.textos.pt -%}
+{%- assign entradas = site.pt | sort: "numero" | reverse -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="pt-BR">
+  <link href="{{ page.url | absolute_url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ '/pt/' | absolute_url }}" rel="alternate" type="text/html" hreflang="pt-BR"/>
+  <updated>{{ entradas.first.date | date_to_xmlschema }}</updated>
+  <id>{{ page.url | absolute_url }}</id>
+  <title>{{ site.title | xml_escape }}</title>
+  <subtitle>{{ t.descricao | xml_escape }}</subtitle>
+  {%- for e in entradas limit: 10 %}
+  <entry xml:lang="pt-BR">
+    <title>{{ e.title | xml_escape }}</title>
+    <link href="{{ e.url | absolute_url }}" rel="alternate" type="text/html"/>
+    <published>{{ e.date | date_to_xmlschema }}</published>
+    <updated>{{ e.date | date_to_xmlschema }}</updated>
+    <id>{{ e.url | absolute_url }}</id>
+    <author><name>Findings</name></author>
+    <summary>{{ e.resumo | xml_escape }}</summary>
+    <content type="html" xml:base="{{ e.url | absolute_url }}">{{ e.content | markdownify | xml_escape }}</content>
+  </entry>
+  {%- endfor %}
+</feed>

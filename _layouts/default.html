@@ -1,18 +1,35 @@
+{%- include idioma.html -%}
+{%- comment -%} `par`: a mesma pagina na outra lingua. Nas entradas sai do numero; nas paginas, do front matter. {%- endcomment -%}
+{%- assign par = page.par -%}
+{%- if page.layout == 'post' -%}
+  {%- if l == 'pt' -%}{%- assign outras = site.posts -%}{%- else -%}{%- assign outras = site.pt -%}{%- endif -%}
+  {%- comment -%} Laco, e nao `where`: o filtro do Jekyll 4 le "0009" como o numero 9 e nao acha nada. {%- endcomment -%}
+  {%- for o in outras -%}{%- if o.numero == page.numero -%}{%- assign par = o.url -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+{%- assign url_en = page.url -%}{%- assign url_pt = par -%}
+{%- if l == 'pt' -%}{%- assign url_en = par -%}{%- assign url_pt = page.url -%}{%- endif -%}
+{%- assign descricao = page.resumo | default: t.descricao | strip_html | strip_newlines | truncate: 180 | escape -%}
 <!doctype html>
-<html lang="{{ site.lang | default: 'en' }}">
+<html lang="{{ page.lang | default: site.lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-<meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 180 }}">
+<meta name="description" content="{{ descricao }}">
 
 {% unless page.url == '/404.html' %}
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 {% endunless %}
+{% if par %}
+<link rel="alternate" hreflang="en" href="{{ url_en | absolute_url }}">
+<link rel="alternate" hreflang="pt-BR" href="{{ url_pt | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ url_en | absolute_url }}">
+{% endif %}
+<meta property="og:locale" content="{% if l == 'pt' %}pt_BR{% else %}en_US{% endif %}">
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
-<meta property="og:title" content="{{ page.title | default: site.title }}">
-<meta property="og:description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 180 }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ descricao }}">
 <meta property="og:site_name" content="{{ site.title }}">
 
 <!-- Carimbo de build nos assets. Sem ele o navegador de quem ja visitou o site
@@ -24,7 +41,7 @@
 <link rel="stylesheet" href="{{ '/assets/eggs.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/threshold.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/marca/motor/motor.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ t.feed | relative_url }}">
 
 <!-- Icone f/ do findings-marca. O SVG segue o tema do sistema sozinho; o .ico
      fica para navegador antigo; o de 180 px e' o da tela inicial do iPhone. -->
@@ -51,15 +68,14 @@
      A legenda do _config sai do topo e vira a manchete do indice. -->
 <header class="topo">
   <div class="topo-interno">
-    <a class="marca" href="{{ '/' | relative_url }}" data-fx-scramble><span class="marca-raiz">findings</span><span class="marca-barra">/</span><span class="marca-lugar">devblog</span></a>
+    <a class="marca" href="{{ t.raiz | relative_url }}" data-fx-scramble><span class="marca-raiz">findings</span><span class="marca-barra">/</span><span class="marca-lugar">devblog</span></a>
     <nav class="topo-nav" aria-label="Site">
-      <a href="{{ '/models/' | relative_url }}">Models</a>
-      <!-- O site inteiro e' em ingles (lang=en). O rotulo e o aria-label estavam em
-           portugues: quem usa leitor de tela ouvia uma frase em outra lingua no meio
-           da leitura. Nomes de classe e comentarios continuam em portugues — esses
-           nao chegam ao leitor. -->
+      <a href="{{ t.modelos_url | relative_url }}">{{ t.modelos }}</a>
+      {% assign outra_raiz = '/pt/' %}{% if l == 'pt' %}{% assign outra_raiz = '/' %}{% endif %}
+      {% if l == 'pt' %}<a href="{{ par | default: outra_raiz | relative_url }}" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+      {% else %}<a href="{{ par | default: outra_raiz | relative_url }}" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>{% endif %}
       <button class="tema-btn" id="tema-btn" type="button"
-              aria-label="Toggle light and dark theme">theme · t</button>
+              aria-label="{{ t.tema_rotulo }}">{{ t.tema }}<span class="tema-tecla"> · t</span></button>
     </nav>
   </div>
 </header>
@@ -71,14 +87,13 @@
 <footer class="rodape">
   <div class="rodape-interno">
     <p>
-      {{ site.title }} — a research and portfolio project.<br>
-      Not a medical device. Not cleared by any regulator.<br>
-      © 2026 ricamp. All rights reserved.
+      {{ site.title }} — {{ t.rodape }}
     </p>
     <div class="rodape-links">
-      <a href="{{ '/models/' | relative_url }}">Models</a> ·
-      <a href="{{ '/feed.xml' | relative_url }}">Atom feed</a> ·
-      <a href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+      <a href="{{ t.institucional }}">findings.com.br</a> ·
+      <a href="{{ t.modelos_url | relative_url }}">{{ t.modelos }}</a> ·
+      <a href="{{ t.feed | relative_url }}">{{ t.feed_nome }}</a> ·
+      <a href="{{ t.contato_url | relative_url }}"{% if page.url == t.contato_url %} aria-current="page"{% endif %}>{{ t.contato }}</a>
     </div>
   </div>
 </footer>
