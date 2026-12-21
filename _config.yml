@@ -57,10 +57,9 @@ textos:
     modelos: Models
     contato: Contact
     feed_nome: Atom feed
-    tema: theme
     tema_rotulo: Toggle light and dark theme
     rodape: |-
-      a research and portfolio project.<br>
+      A research and portfolio project.<br>
       Not a medical device. Not cleared by any regulator.<br>
       © 2026 ricamp. All rights reserved.
     entradas: "Entries · newest first"
@@ -135,10 +134,9 @@ textos:
     modelos: Modelos
     contato: Contato
     feed_nome: Feed Atom
-    tema: tema
     tema_rotulo: Alternar entre tema claro e escuro
     rodape: |-
-      um projeto de pesquisa e portfólio.<br>
+      Um projeto de pesquisa e portfólio.<br>
       Não é um dispositivo médico. Não foi liberado por nenhum órgão regulador.<br>
       © 2026 ricamp. Todos os direitos reservados.
     entradas: "Entradas · mais recentes primeiro"

@@ -54,10 +54,28 @@
   document.documentElement.classList.add('marca-js');
   /* Tema antes da pintura, para nao piscar branco no escuro. */
   (function () {
-    var g = localStorage.getItem('findings-tema');
+    /* Cookie do dominio, dividido com findings.com.br (la: atlas-v8/tema.js). O
+       localStorage nao atravessa subdominio; fica so para ler escolha antiga. */
+    window.findingsTema = {
+      ler: function () {
+        var m = document.cookie.match(/(?:^|; )findings-tema=(claro|escuro)/);
+        return m && m[1];
+      },
+      gravar: function (tema, fixo) {
+        var nosso = /(^|\.)findings\.com\.br$/.test(location.hostname);
+        document.cookie = 'findings-tema=' + tema + '; path=/; samesite=lax' +
+          (nosso ? '; domain=findings.com.br' : '') +
+          (location.protocol === 'https:' ? '; secure' : '') +
+          (fixo ? '; max-age=31536000' : '');
+      }
+    };
+    var salvo = findingsTema.ler(), antigo = null;
+    try { antigo = localStorage.getItem('findings-tema'); } catch (e) {}
+    var g = salvo || antigo;
     var escuro = g ? g === 'escuro'
                    : window.matchMedia('(prefers-color-scheme: dark)').matches;
     if (escuro) document.documentElement.setAttribute('data-tema', 'escuro');
+    if (!salvo) findingsTema.gravar(escuro ? 'escuro' : 'claro', !!antigo);
   })();
 </script>
 </head>
@@ -70,12 +88,13 @@
   <div class="topo-interno">
     <a class="marca" href="{{ t.raiz | relative_url }}" data-fx-scramble><span class="marca-raiz">findings</span><span class="marca-barra">/</span><span class="marca-lugar">devblog</span></a>
     <nav class="topo-nav" aria-label="Site">
+      <a class="topo-atlas" href="{{ t.institucional }}">Atlas</a>
       <a href="{{ t.modelos_url | relative_url }}">{{ t.modelos }}</a>
       {% assign outra_raiz = '/pt/' %}{% if l == 'pt' %}{% assign outra_raiz = '/' %}{% endif %}
-      {% if l == 'pt' %}<a href="{{ par | default: outra_raiz | relative_url }}" hreflang="en" lang="en" aria-label="Read in English">EN</a>
-      {% else %}<a href="{{ par | default: outra_raiz | relative_url }}" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a>{% endif %}
+      {% if l == 'pt' %}<a href="{{ par | default: outra_raiz | relative_url }}" hreflang="en" aria-label="Mudar para inglês" class="lingua"><span class="atual">PT</span><b>/</b><span>EN</span></a>
+      {% else %}<a href="{{ par | default: outra_raiz | relative_url }}" hreflang="pt-BR" aria-label="Switch to Portuguese" class="lingua"><span>PT</span><b>/</b><span class="atual">EN</span></a>{% endif %}
       <button class="tema-btn" id="tema-btn" type="button"
-              aria-label="{{ t.tema_rotulo }}">{{ t.tema }}<span class="tema-tecla"> · t</span></button>
+              aria-label="{{ t.tema_rotulo }}" title="{{ t.tema_rotulo }} (t)"><i></i></button>
     </nav>
   </div>
 </header>
@@ -87,7 +106,8 @@
 <footer class="rodape">
   <div class="rodape-interno">
     <p>
-      {{ site.title }} — {{ t.rodape }}
+      <a class="marca" href="{{ t.institucional }}"><span class="marca-raiz">findings</span><span class="marca-barra">/</span></a><br>
+      {{ t.rodape }}
     </p>
     <div class="rodape-links">
       <a href="{{ t.institucional }}">findings.com.br</a> ·
@@ -123,7 +143,7 @@
       var escuro = raiz.getAttribute('data-tema') === 'escuro';
       if (escuro) raiz.removeAttribute('data-tema');
       else raiz.setAttribute('data-tema', 'escuro');
-      localStorage.setItem('findings-tema', escuro ? 'claro' : 'escuro');
+      findingsTema.gravar(escuro ? 'claro' : 'escuro', true);
     }
     /* Versao C: a troca passa por uma transicao de vista (o navegador cruza a pagina
        velha com a nova), sem o quadro intermediario em que as capas e a margem se
@@ -135,6 +155,11 @@
     }
 
     btn.addEventListener('click', alterna);
+    /* Volta do atlas pelo cache do historico: a pagina reaparece com o tema antigo. */
+    window.addEventListener('pageshow', function (e) {
+      var t = findingsTema.ler();
+      if (e.persisted && t && (t === 'escuro') !== (raiz.getAttribute('data-tema') === 'escuro')) trocar();
+    });
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 't' && e.key !== 'T') return;

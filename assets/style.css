@@ -152,7 +152,7 @@ a:hover{ text-decoration-thickness: 2px; }
    nunca embaralha. */
 .marca{
   font-family: var(--mono);
-  font-size: 15px;
+  font-size: 22px;
   font-weight: 500;
   letter-spacing: 0;
   font-variant-ligatures: none;
@@ -183,21 +183,32 @@ a:hover{ text-decoration-thickness: 2px; }
 @media (max-width: 860px){
   .topo-tag{ display: none; }
 }
+/* Meia-lua e PT/EN: os mesmos do atlas (previa-institucional-estudo/atlas-v8). */
 .tema-btn{
   flex: none;
-  font-family: var(--mono);
-  font-size: 12px;
-  /* pergaminho, nao transparent: a camada ascii-fx fica atras do topo e
-     atravessaria a caixa do botao. E' a cor da propria faixa, entao nada muda
-     visualmente — so para de vazar. */
-  background: var(--papel);
-  color: var(--tinta-2);
-  border: 1px solid var(--linha-forte);
-  border-radius: 7px;
-  padding: 5px 12px;
+  display: grid;
+  place-items: center end;
+  min-width: 24px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinta);
   cursor: pointer;
 }
-.tema-btn:hover{ background: var(--pergaminho); color: var(--tinta); }
+.tema-btn i{
+  width: 17px;
+  height: 17px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+[data-tema="escuro"] .tema-btn i{ transform: rotate(180deg); }
+.topo-nav .lingua{ display: inline-flex; align-items: center; gap: .4em; color: var(--tinta); }
+.topo-nav .lingua:hover{ color: var(--achado); text-decoration: none; }
+.lingua b{ color: var(--achado); font-weight: 650; }
+.lingua span{ line-height: 1.3; border-bottom: 1px solid transparent; }
+.lingua .atual{ border-color: var(--achado); }
 
 /* ============================================================
    INDICE
@@ -539,9 +550,14 @@ a:hover{ text-decoration-thickness: 2px; }
   color: var(--tinta-3);
 }
 .rodape a{ color: var(--tinta-2); }
+.rodape .marca{ display: inline-block; color: var(--tinta); margin-bottom: 10px; }
 
 @media (max-width: 640px){
   body{ font-size: 17px; }
+  /* logo + Modelos + PT/EN + tema na mesma linha; o Atlas fica no rodape */
+  .marca{ font-size: 15px; }
+  .topo-nav{ font-size: 12px; }
+  .topo-nav .topo-atlas{ display: none; }
   .cabeca h1{ font-size: 27px; }
   .prosa h2{ font-size: 21px; }
 }
@@ -575,7 +591,7 @@ a:hover{ text-decoration-thickness: 2px; }
   align-items: center;
   gap: 22px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
 }
 .topo-nav a{ color: var(--tinta-2); text-decoration: none; }
 .topo-nav a:hover{ color: var(--tinta); text-decoration: underline; }
@@ -1051,9 +1067,7 @@ a:hover{ text-decoration-thickness: 2px; }
   .linhagem-entradas{ row-gap: 28px; }
 
   .topo-nav{ gap: 14px; }
-  /* logo + Modelos + lingua + tema na mesma linha; a tecla t nao serve no celular */
   .topo .marca{ white-space: nowrap; }
-  .tema-tecla{ display: none; }
   .manchete .lede{ font-size: 34px; }
   .destaque .entrada-titulo{ font-size: 44px; }
   .folha .cabeca h1{ font-size: 40px; line-height: 1.02; }
@@ -1282,7 +1296,6 @@ a:hover{ text-decoration-thickness: 2px; }
 .entrada-titulo a:focus-visible,
 .navega a:focus-visible,
 .linhagem a:focus-visible{ outline-offset: 5px; }
-.tema-btn:focus-visible{ outline-offset: 2px; border-radius: 7px; }
 .marca:hover .marca-barra{ color: var(--achado); }
 .capa-link:hover ~ * .entrada-titulo a,
 .cartao:hover .entrada-titulo a,
