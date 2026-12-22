@@ -88,7 +88,7 @@
   <div class="topo-interno">
     <a class="marca" href="{{ t.raiz | relative_url }}" data-fx-scramble><span class="marca-raiz">findings</span><span class="marca-barra">/</span><span class="marca-lugar">devblog</span></a>
     <nav class="topo-nav" aria-label="Site">
-      <a class="topo-atlas" href="{{ t.institucional }}">Atlas</a>
+      <a class="topo-atlas" href="{{ t.institucional }}">{{ t.institucional_nome }}</a>
       <a href="{{ t.modelos_url | relative_url }}">{{ t.modelos }}</a>
       {% assign outra_raiz = '/pt/' %}{% if l == 'pt' %}{% assign outra_raiz = '/' %}{% endif %}
       {% if l == 'pt' %}<a href="{{ par | default: outra_raiz | relative_url }}" hreflang="en" aria-label="Mudar para inglês" class="lingua"><span class="atual">PT</span><b>/</b><span>EN</span></a>

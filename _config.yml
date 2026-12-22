@@ -54,6 +54,7 @@ textos:
     modelos_url: /models/
     contato_url: /contact/
     institucional: "https://findings.com.br/?lang=en"
+    institucional_nome: "Institutional"
     modelos: Models
     contato: Contact
     feed_nome: Atom feed
@@ -131,6 +132,7 @@ textos:
     modelos_url: /pt/modelos/
     contato_url: /pt/contato/
     institucional: "https://findings.com.br/"
+    institucional_nome: "Institucional"
     modelos: Modelos
     contato: Contato
     feed_nome: Feed Atom

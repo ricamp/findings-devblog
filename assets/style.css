@@ -554,7 +554,7 @@ a:hover{ text-decoration-thickness: 2px; }
 
 @media (max-width: 640px){
   body{ font-size: 17px; }
-  /* logo + Modelos + PT/EN + tema na mesma linha; o Atlas fica no rodape */
+  /* logo + Modelos + PT/EN + tema na mesma linha; o institucional fica no rodape */
   .marca{ font-size: 15px; }
   .topo-nav{ font-size: 12px; }
   .topo-nav .topo-atlas{ display: none; }
