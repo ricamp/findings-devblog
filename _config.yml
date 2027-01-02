@@ -81,8 +81,8 @@ textos:
       be used to make a decision about a patient. Every output carries a human-review
       flag by design: a radiologist reads it, and the radiologist signs it.
     dados: >-
-      Damoiseau, Segond and Abreu were trained on public research datasets. Greulich v0
-      was trained on private images from a diagnostic imaging clinic in São Paulo,
+      Damoiseau, Segond, Abreu and Colles were trained on public research datasets.
+      Greulich v0 was trained on private images from a diagnostic imaging clinic in São Paulo,
       Brazil. No image from the clinic is published here.
     dados_correcao: >-
       Corrected on 2026-12-21: until then this notice said all the data was public,
@@ -122,6 +122,13 @@ textos:
           It is meant to flag findings for the radiologist, not to replace the reading. The
           name honors Manoel de Abreu, who made chest radiographs cheap enough for mass
           screening.
+      colles:
+        estado: v1 trained, children and adolescents only
+        texto: >-
+          Looks for a fracture on a wrist radiograph and draws a box around the region. It was
+          trained and tested on public images of patients up to 19 years old, from a single
+          hospital. It has not been tested on adults or anywhere else. The name honors Abraham
+          Colles, who described the fracture of the distal radius in 1814.
   pt:
     raiz: /pt/
     tagline: "Treinando modelos de visão computacional em público, um resultado medido por vez."
@@ -159,8 +166,8 @@ textos:
       ele produz deve ser usado para decidir sobre um paciente. Toda saída leva, por projeto,
       um aviso de revisão humana: um radiologista lê, e é o radiologista quem assina.
     dados: >-
-      Damoiseau, Segond e Abreu foram treinados com datasets públicos de pesquisa. O Greulich
-      v0 foi treinado com imagens privadas de uma clínica de diagnóstico por imagem em São
+      Damoiseau, Segond, Abreu e Colles foram treinados com datasets públicos de pesquisa. O
+      Greulich v0 foi treinado com imagens privadas de uma clínica de diagnóstico por imagem em São
       Paulo. Nenhuma imagem da clínica é publicada aqui.
     dados_correcao: >-
       Corrigido em 21/12/2026: até então, este aviso dizia que todos os dados eram públicos,
@@ -185,6 +192,7 @@ textos:
       ernst: "camada de decisão"
       greulich: "RX · mão e punho · idade óssea"
       abreu: "RX de tórax · frontal · 14 achados"
+      colles: "RX · punho · fratura"
     sobre:
       damoiseau:
         estado: v2 treinada, congelada como referência para derrame
@@ -215,6 +223,13 @@ textos:
           sinalizar achados ao radiologista, não para substituir a leitura. O nome homenageia
           Manoel de Abreu, que tornou a radiografia de tórax barata o bastante para o
           rastreamento em massa.
+      colles:
+        estado: v1 treinada, só crianças e adolescentes
+        texto: >-
+          Procura fratura em uma radiografia de punho e desenha uma caixa em volta da região.
+          Foi treinado e testado com imagens públicas de pacientes de até 19 anos, de um único
+          hospital. Não foi testado em adultos nem em outro lugar. O nome homenageia Abraham
+          Colles, que descreveu a fratura do rádio distal em 1814.
 
 sass:
   style: compressed

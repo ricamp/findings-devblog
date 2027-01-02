@@ -1,7 +1,7 @@
 # findings-devblog
 
 Site público do devblog do **Findings**: modelos de visão computacional para imagem
-médica (tórax, joelho e idade óssea). Publicado em inglês em
+médica (tórax, joelho, idade óssea e fratura de punho). Publicado em inglês em
 <https://devblog.findings.com.br/> e em português em <https://devblog.findings.com.br/pt/>.
 
 ## Este repositório não é a fonte dos textos
@@ -56,7 +56,7 @@ no topo ou pela tecla `t`. A escolha fica no `localStorage`.
 
 Findings é um projeto de pesquisa e portfólio. **Não é dispositivo médico**, não
 tem aprovação da ANVISA, da FDA ou de qualquer órgão regulador, e nada que ele
-produz deve ser usado para decidir sobre um paciente. Damoiseau, Segond e Abreu usam
+produz deve ser usado para decidir sobre um paciente. Damoiseau, Segond, Abreu e Colles usam
 datasets públicos de pesquisa; o Greulich v0 foi treinado com imagens privadas de uma clínica de
 diagnóstico por imagem em São Paulo, e nenhuma imagem da clínica é publicada aqui.
 
